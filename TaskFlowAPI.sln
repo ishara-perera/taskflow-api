@@ -1,6 +1,12 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlowAPI", "TaskFlowAPI\TaskFlowAPI.csproj", "{08F58974-8426-47D0-8CC7-5D890B9D6A8B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlowAPI.API", "TaskFlowAPI.API\TaskFlowAPI.API.csproj", "{08F58974-8426-47D0-8CC7-5D890B9D6A8B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlowAPI.Infrastructure", "TaskFlowAPI.Infrastructure\TaskFlowAPI.Infrastructure.csproj", "{139C885B-4639-442B-8FF5-EC3AC49F8E32}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlowAPI.Application", "TaskFlowAPI.Application\TaskFlowAPI.Application.csproj", "{FFA32855-D625-4A21-B7CD-6ED9241005E1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlowAPI.Domain", "TaskFlowAPI.Domain\TaskFlowAPI.Domain.csproj", "{AB807721-96FD-4E4A-AADC-A7C327860760}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,5 +18,17 @@ Global
 		{08F58974-8426-47D0-8CC7-5D890B9D6A8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{08F58974-8426-47D0-8CC7-5D890B9D6A8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{08F58974-8426-47D0-8CC7-5D890B9D6A8B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{139C885B-4639-442B-8FF5-EC3AC49F8E32}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{139C885B-4639-442B-8FF5-EC3AC49F8E32}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{139C885B-4639-442B-8FF5-EC3AC49F8E32}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{139C885B-4639-442B-8FF5-EC3AC49F8E32}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFA32855-D625-4A21-B7CD-6ED9241005E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFA32855-D625-4A21-B7CD-6ED9241005E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFA32855-D625-4A21-B7CD-6ED9241005E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFA32855-D625-4A21-B7CD-6ED9241005E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB807721-96FD-4E4A-AADC-A7C327860760}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB807721-96FD-4E4A-AADC-A7C327860760}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB807721-96FD-4E4A-AADC-A7C327860760}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB807721-96FD-4E4A-AADC-A7C327860760}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

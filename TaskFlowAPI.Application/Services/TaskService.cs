@@ -1,0 +1,94 @@
+﻿using TaskFlowAPI.Application.Exceptions;
+using TaskFlowAPI.Application.DTOs.Requests;
+using TaskFlowAPI.Application.DTOs.Responses;
+using TaskFlowAPI.Application.Interfaces;
+using TaskFlowAPI.Domain.Entities;
+using TaskFlowAPI.Domain.Enums;
+
+namespace TaskFlowAPI.Application.Services;
+
+public class TaskService(ITaskRepository repository) : ITaskService
+{
+    public async Task<TaskResponse> CreateAsync(CreateTaskRequest request)
+    {
+        var priority = Enum.Parse<Priority>(request.Priority, true);
+        var task = new TaskItem(request.Title, request.Description, request.DueDate, priority);
+        var createdTask = await repository.CreateAsync(task);
+
+        return new TaskResponse
+        {
+            Id = createdTask.Id,
+            Title = createdTask.Title,
+            Description = createdTask.Description,
+            DueDate = createdTask.DueDate,
+            Priority = createdTask.Priority.ToString(),
+            IsCompleted = createdTask.IsCompleted
+        };
+    }
+
+    public async Task<IEnumerable<TaskResponse>> GetAllAsync()
+    {
+        var tasks = await repository.GetAllAsync();
+
+        return tasks.Select(task => new TaskResponse
+        {
+            Id = task.Id,
+            Title = task.Title,
+            Description = task.Description,
+            DueDate = task.DueDate,
+            Priority = task.Priority.ToString(),
+            IsCompleted = task.IsCompleted
+        });
+    }
+
+    public async Task<TaskResponse> GetByIdAsync(Guid id)
+    {
+        var task = await repository.GetByIdAsync(id);
+
+        if (task is null)
+            throw new TaskNotFoundException("Task not found!");
+        
+        return new TaskResponse
+        {
+            Id = task.Id,
+            Title = task.Title,
+            Description = task.Description,
+            DueDate = task.DueDate,
+            Priority = task.Priority.ToString(),
+            IsCompleted = task.IsCompleted
+        };
+    }
+
+    public Task<TaskResponse> UpdateAsync(Guid id, UpdateTaskRequest request)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<TaskResponse> MarkAsCompletedAsync(Guid id)
+    {
+        var task = await repository.GetByIdAsync(id);
+
+        if (task is null)
+            throw new TaskNotFoundException("Task not found!");
+        
+        task.MarkAsCompleted();
+
+        var updatedTask = await repository.UpdateAsync(task);
+
+        return new TaskResponse
+        {
+            Id = updatedTask.Id,
+            Title = updatedTask.Title,
+            Description = updatedTask.Description,
+            DueDate = updatedTask.DueDate,
+            Priority = updatedTask.Priority.ToString(),
+            IsCompleted = updatedTask.IsCompleted
+        };
+
+    }
+
+    public Task DeleteAsync(Guid id)
+    {
+        throw new NotImplementedException();
+    }
+}
