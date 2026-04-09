@@ -9,7 +9,6 @@
 
     <ItemGroup>
       <ProjectReference Include="..\TaskFlowAPI.Domain\TaskFlowAPI.Domain.csproj" />
-      <ProjectReference Include="..\TaskFlowAPI.API\TaskFlowAPI.API.csproj" />
     </ItemGroup>
 
 </Project>

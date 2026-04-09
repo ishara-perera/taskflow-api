@@ -11,4 +11,9 @@
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.4"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\TaskFlowAPI.Application\TaskFlowAPI.Application.csproj" />
+        <ProjectReference Include="..\TaskFlowAPI.Domain\TaskFlowAPI.Domain.csproj" />
+    </ItemGroup>
+
 </Project>

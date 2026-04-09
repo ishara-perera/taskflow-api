@@ -47,7 +47,7 @@ public class TaskService(ITaskRepository repository) : ITaskService
 
         if (task is null)
             throw new TaskNotFoundException("Task not found!");
-        
+
         return new TaskResponse
         {
             Id = task.Id,
@@ -59,9 +59,28 @@ public class TaskService(ITaskRepository repository) : ITaskService
         };
     }
 
-    public Task<TaskResponse> UpdateAsync(Guid id, UpdateTaskRequest request)
+    public async Task<TaskResponse> UpdateAsync(Guid id, UpdateTaskRequest request)
     {
-        throw new NotImplementedException();
+        var task = await repository.GetByIdAsync(id);
+
+        if (task is null)
+            throw new TaskNotFoundException("Task not found!");
+
+        var priority = Enum.Parse<Priority>(request.Priority, true);
+
+        task.Update(request.Title, request.Description, request.DueDate, priority);
+
+        var updatedTask = await repository.UpdateAsync(task);
+
+        return new TaskResponse
+        {
+            Id = updatedTask.Id,
+            Title = updatedTask.Title,
+            Description = updatedTask.Description,
+            DueDate = updatedTask.DueDate,
+            Priority = updatedTask.Priority.ToString(),
+            IsCompleted = updatedTask.IsCompleted
+        };
     }
 
     public async Task<TaskResponse> MarkAsCompletedAsync(Guid id)
@@ -70,7 +89,7 @@ public class TaskService(ITaskRepository repository) : ITaskService
 
         if (task is null)
             throw new TaskNotFoundException("Task not found!");
-        
+
         task.MarkAsCompleted();
 
         var updatedTask = await repository.UpdateAsync(task);
@@ -84,11 +103,14 @@ public class TaskService(ITaskRepository repository) : ITaskService
             Priority = updatedTask.Priority.ToString(),
             IsCompleted = updatedTask.IsCompleted
         };
-
     }
 
-    public Task DeleteAsync(Guid id)
+    public async Task DeleteAsync(Guid id)
     {
-        throw new NotImplementedException();
+        var task = await repository.GetByIdAsync(id);
+
+        if (task is null)
+            throw new TaskNotFoundException("Task not found!");
+        await repository.DeleteAsync(id);
     }
 }
