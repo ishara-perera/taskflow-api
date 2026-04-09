@@ -6,9 +6,10 @@ using TaskFlowAPI.Application.Interfaces;
 namespace TaskFlowAPI.API.Controllers;
 
 [ApiController]
-[Route("/api/[controller]")]
+[Route("api/[controller]")]
 public class TasksController(ITaskService service) : ControllerBase
 {
+    [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<TaskResponse>))]
     public async Task<ActionResult<IEnumerable<TaskResponse>>> GetAll()
     {
@@ -31,7 +32,7 @@ public class TasksController(ITaskService service) : ControllerBase
     public async Task<ActionResult<TaskResponse>> Create([FromBody] CreateTaskRequest request)
     {
         var createdTask = await service.CreateAsync(request);
-        return CreatedAtAction(nameof(GetById), new { Id = createdTask.Id }, createdTask);
+        return CreatedAtAction(nameof(GetById), new { id = createdTask.Id }, createdTask);
     }
 
     [HttpPut("{id:guid}")]

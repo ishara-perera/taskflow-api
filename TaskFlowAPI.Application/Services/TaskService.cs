@@ -4,6 +4,7 @@ using TaskFlowAPI.Application.DTOs.Responses;
 using TaskFlowAPI.Application.Interfaces;
 using TaskFlowAPI.Domain.Entities;
 using TaskFlowAPI.Domain.Enums;
+using TaskFlowAPI.Domain.Exceptions;
 
 namespace TaskFlowAPI.Application.Services;
 
@@ -11,7 +12,9 @@ public class TaskService(ITaskRepository repository) : ITaskService
 {
     public async Task<TaskResponse> CreateAsync(CreateTaskRequest request)
     {
-        var priority = Enum.Parse<Priority>(request.Priority, true);
+        if (!Enum.TryParse<Priority>(request.Priority, true, out var priority))
+            throw new DomainException("Invalid priority value. Allowed values are Low, Medium, High.");
+        
         var task = new TaskItem(request.Title, request.Description, request.DueDate, priority);
         var createdTask = await repository.CreateAsync(task);
 
@@ -66,7 +69,8 @@ public class TaskService(ITaskRepository repository) : ITaskService
         if (task is null)
             throw new TaskNotFoundException("Task not found!");
 
-        var priority = Enum.Parse<Priority>(request.Priority, true);
+        if (!Enum.TryParse<Priority>(request.Priority, true, out var priority))
+            throw new DomainException("Invalid priority value. Allowed values are Low, Medium, High.");
 
         task.Update(request.Title, request.Description, request.DueDate, priority);
 
