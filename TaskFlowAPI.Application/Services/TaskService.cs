@@ -18,30 +18,14 @@ public class TaskService(ITaskRepository repository) : ITaskService
         var task = new TaskItem(request.Title, request.Description, request.DueDate, priority);
         var createdTask = await repository.CreateAsync(task);
 
-        return new TaskResponse
-        {
-            Id = createdTask.Id,
-            Title = createdTask.Title,
-            Description = createdTask.Description,
-            DueDate = createdTask.DueDate,
-            Priority = createdTask.Priority.ToString(),
-            IsCompleted = createdTask.IsCompleted
-        };
+        return MapToResponse(createdTask);
     }
 
     public async Task<IEnumerable<TaskResponse>> GetAllAsync()
     {
         var tasks = await repository.GetAllAsync();
 
-        return tasks.Select(task => new TaskResponse
-        {
-            Id = task.Id,
-            Title = task.Title,
-            Description = task.Description,
-            DueDate = task.DueDate,
-            Priority = task.Priority.ToString(),
-            IsCompleted = task.IsCompleted
-        });
+        return tasks.Select(MapToResponse);
     }
 
     public async Task<TaskResponse> GetByIdAsync(Guid id)
@@ -51,15 +35,7 @@ public class TaskService(ITaskRepository repository) : ITaskService
         if (task is null)
             throw new TaskNotFoundException("Task not found!");
 
-        return new TaskResponse
-        {
-            Id = task.Id,
-            Title = task.Title,
-            Description = task.Description,
-            DueDate = task.DueDate,
-            Priority = task.Priority.ToString(),
-            IsCompleted = task.IsCompleted
-        };
+        return MapToResponse(task);
     }
 
     public async Task<TaskResponse> UpdateAsync(Guid id, UpdateTaskRequest request)
@@ -76,15 +52,7 @@ public class TaskService(ITaskRepository repository) : ITaskService
 
         var updatedTask = await repository.UpdateAsync(task);
 
-        return new TaskResponse
-        {
-            Id = updatedTask.Id,
-            Title = updatedTask.Title,
-            Description = updatedTask.Description,
-            DueDate = updatedTask.DueDate,
-            Priority = updatedTask.Priority.ToString(),
-            IsCompleted = updatedTask.IsCompleted
-        };
+        return MapToResponse(updatedTask);
     }
 
     public async Task<TaskResponse> MarkAsCompletedAsync(Guid id)
@@ -98,15 +66,7 @@ public class TaskService(ITaskRepository repository) : ITaskService
 
         var updatedTask = await repository.UpdateAsync(task);
 
-        return new TaskResponse
-        {
-            Id = updatedTask.Id,
-            Title = updatedTask.Title,
-            Description = updatedTask.Description,
-            DueDate = updatedTask.DueDate,
-            Priority = updatedTask.Priority.ToString(),
-            IsCompleted = updatedTask.IsCompleted
-        };
+        return MapToResponse(updatedTask);
     }
 
     public async Task DeleteAsync(Guid id)
@@ -116,5 +76,18 @@ public class TaskService(ITaskRepository repository) : ITaskService
         if (task is null)
             throw new TaskNotFoundException("Task not found!");
         await repository.DeleteAsync(id);
+    }
+
+    private static TaskResponse MapToResponse(TaskItem task)
+    {
+        return new TaskResponse
+        {
+            Id = task.Id,
+            Title = task.Title,
+            Description = task.Description,
+            DueDate = task.DueDate,
+            Priority = task.Priority.ToString(),
+            IsCompleted = task.IsCompleted
+        };
     }
 }
